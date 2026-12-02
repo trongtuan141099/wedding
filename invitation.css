@@ -38,3 +38,7 @@
 .pickup-location span{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .pickup-locations .pickup-location:has(input:checked){border-color:var(--wedding-green)}
 .pickup-unavailable{font-size:11px;line-height:1.6;opacity:.8}
+.venue-map .mobile-map-card{margin-bottom:22px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:180px;padding:25px 20px;border:1px solid #dce2d3;border-radius:14px;background:var(--paper);color:var(--wedding-green);text-align:center}
+.mobile-map-card .map-location-pin{display:block;width:32px;height:40px}
+.mobile-map-card .map-location-pin svg{width:100%;height:100%;margin:0;display:block}
+.venue-map .mobile-map-card p{font-size:12px;line-height:1.7;margin:0;max-width:320px;color:inherit}

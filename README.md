@@ -96,6 +96,10 @@ Tham khảo [Open Graph](https://ogp.me/) và [Facebook Sharing Debugger](https:
 Cần quyền sử dụng hoặc thay bằng tài nguyên của bạn trước khi phát hành.
 Font Playfair Display kèm giấy phép SIL OFL trong `assets/fonts/OFL.txt`.
 Tailwind CDN, Google Fonts và Maps cần Internet; CSS nền tảng và font dự phòng có sẵn.
+Trên điện thoại/tablet và trình duyệt trong ứng dụng, khối Maps hiện thẻ địa điểm với nút mở liên kết Maps
+đã lưu, tránh lỗi khung nhúng ERR_BLOCKED_BY_RESPONSE. Máy tính vẫn dùng bản đồ nhúng theo địa chỉ.
+Nếu chưa có link riêng, nút dùng [Google Maps URL](https://developers.google.com/maps/documentation/urls/get-started)
+để tìm theo địa chỉ/địa điểm. Không thay đổi dữ liệu địa điểm hoặc yêu cầu thêm API key.
 
 ## Kiểm tra và đóng gói
 
@@ -105,6 +109,7 @@ Node chỉ cần khi kiểm tra cú pháp JavaScript.
 ```powershell
 python tests/run-tests.py
 node tests/clipboard-smoke.js
+node tests/maps-smoke.js
 python tools/package-release.py --php D:/xampp/php/php.exe
 ```
 
