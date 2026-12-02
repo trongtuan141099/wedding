@@ -12,6 +12,9 @@ Chạy trực tiếp trên Apache 2.4/LiteSpeed; không cần Composer, Node, My
 - Link theo slug, link cá nhân có tên khách; nhập danh sách, sao chép và xuất CSV.
 - RSVP và yêu cầu xe, địa chỉ đón, số người, điện thoại; dữ liệu chỉ hiển thị cho quản trị.
 - Số người đón nhận số nguyên từ 1 trở lên, độc lập với ô số người tham dự.
+- Chủ thiệp thiết lập điểm đón trong mục RSVP → Điểm đón xe đưa đón. Khách cần xe chọn một điểm bằng radio,
+  không nhập địa chỉ tự do. Chưa có điểm đón thì tạm chưa nhận yêu cầu xe; RSVP thông thường vẫn hoạt động.
+  Thay đổi danh sách không sửa các địa chỉ đón đã lưu trong phản hồi trước đó.
 - Quản trị có nút xóa từng lời chúc và từng phản hồi RSVP, kèm xác nhận. Xóa RSVP giữ nguyên link khách;
   thông tin xe trong phản hồi được xóa cùng bản ghi. Xóa lời chúc đã duyệt cũng gỡ khỏi danh sách công khai.
 - Lời chúc chờ duyệt, sổ lưu bút, lời chúc nổi; lịch tháng và đếm ngược.

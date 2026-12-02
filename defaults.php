@@ -10,7 +10,7 @@ return [
  'ceremonies'=>['enabled'=>true,'title'=>'Thông tin buổi lễ','items'=>[]],
  'gallery'=>['enabled'=>true,'layout'=>'3d','items'=>['assets/photo-1.jpg','assets/photo-2.jpg','assets/photo-3.jpg','assets/photo-4.jpg']],
  'reception'=>['enabled'=>true,'type'=>'Tiệc báo hỷ','title'=>'Ngày chung đôi','date'=>'2027-01-17','time'=>'11:00','format'=>'24','countdown'=>true,'welcomeEnabled'=>false,'welcomeTime'=>'10:30','venue'=>'Tư gia nhà trai','address'=>'Tổ 8, Khu 15, Xã Bình An, Thành phố Đồng Nai','mapEnabled'=>true,'mapUrl'=>'https://maps.app.goo.gl/xubnWT39LoT1Tc1eA'],
- 'rsvp'=>['enabled'=>true,'mode'=>'inline','countMode'=>'guest','maxGuests'=>10,'description'=>'Sự hiện diện của bạn là niềm hạnh phúc của chúng mình. Hãy cho chúng mình biết bạn sẽ đến nhé!'],
+ 'rsvp'=>['enabled'=>true,'mode'=>'inline','countMode'=>'guest','maxGuests'=>10,'description'=>'Sự hiện diện của bạn là niềm hạnh phúc của chúng mình. Hãy cho chúng mình biết bạn sẽ đến nhé!','pickupPoints'=>[]],
  'dresscode'=>['enabled'=>false,'description'=>'Một chút đồng điệu cho ngày chúng mình chung đôi.','colors'=>['#1f3a25','#e7d7bb','#f9f4e9']],
  'timeline'=>['enabled'=>true,'items'=>[['time'=>'10:30','title'=>'Đón khách','description'=>'Lưu giữ những khoảnh khắc cùng nhau'],['time'=>'11:00','title'=>'Lễ thành hôn','description'=>'Lời hẹn ước cho một hành trình mới'],['time'=>'11:30','title'=>'Khai tiệc','description'=>'Nâng ly chúc mừng hạnh phúc']]],
  'guestbook'=>['enabled'=>true,'title'=>'Gửi lời yêu thương'],

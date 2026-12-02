@@ -23,6 +23,8 @@ card=new['id']
 _,cfg=call('config',card=card)
 assert cfg['config']['theme']['template']=='ivory'
 assert cfg['config']['gallery']['layout']=='3d'
+cfg['config']['rsvp']['pickupPoints']=['12 Đường Hoa, Hà Nội']
+assert call('save',{'config':cfg['config'],'revision':cfg['revision']},card)[0]==200
 assert call('card-create',{'title':'Duplicate slug','slug':new['slug'],'template':'ivory'})[0]==422
 assert call('card-settings',{'title':'QA Ivory','slug':'../unsafe'},card)[0]==422
 code,inv=call('invitee-save',{'name':'Nguyễn Minh Anh','salutation':'Chị'},card)

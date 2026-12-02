@@ -14,6 +14,8 @@ def call(action,data=None,card='main',csrf=token,session=client):
     except urllib.error.HTTPError as error:return error.code,json.load(error)
 try:
     assert '<th>Thao tác</th>' in html
+    _,settings=call('config');settings['config']['rsvp']['pickupPoints']=['Test pickup address']
+    assert call('save',{'config':settings['config'],'revision':settings['revision']})[0]==200
     ride={'name':'Pickup integer test','attending':True,'count':1,'transport':True,'pickupAddress':'Test pickup address','phone':'0912345678','pickupCount':2}
     assert call('rsvp',ride)[0]==200, 'Pickup count incorrectly restricted to attendance count 1'
     for invalid in [0,-1,1.5,True,'','2e0',None]:

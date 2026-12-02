@@ -89,7 +89,7 @@ function validate_config(array $input): array {
    elseif(is_array($default)){
     if(!is_array($v)||array_values($v)!==$v||count($v)>40)throw new InvalidArgumentException('Danh sách tối đa 40 mục.');
     $v=array_map(function($row)use($section){
-     if(in_array($section,['gallery','dresscode'],true))return clean_text($row,1000);
+     if(in_array($section,['gallery','dresscode','rsvp'],true))return clean_text($row,1000);
      $keys= match($section){'ceremonies'=>['title','date','time','venue','address','mapUrl','titleJp','venueJp','addressJp'],'timeline'=>['time','title','description','titleJp','descriptionJp'],'banks'=>['label','bank','number','holder','qr','labelJp'],default=>[]};
      if(!is_array($row))throw new InvalidArgumentException('Mục không hợp lệ.');$clean=[];
      foreach($keys as $k){$clean[$k]=clean_text($row[$k]??'');if(in_array($k,['qr','mapUrl'],true)&&!asset_url($clean[$k]))throw new InvalidArgumentException('Chỉ hỗ trợ URL HTTPS hoặc tệp đã tải lên.');}
@@ -104,6 +104,7 @@ function validate_config(array $input): array {
  foreach($out['dresscode']['colors'] as $c)if(!preg_match('/^#[a-f0-9]{6}$/i',$c))throw new InvalidArgumentException('Màu dress code không hợp lệ.');
  foreach($out['gallery']['items'] as $u)if(!asset_url($u))throw new InvalidArgumentException('Ảnh không hợp lệ.');
  $out['rsvp']['maxGuests']=max(1,min(20,(int)$out['rsvp']['maxGuests']));
+ if(in_array('',$out['rsvp']['pickupPoints'],true)||count(array_unique($out['rsvp']['pickupPoints']))!==count($out['rsvp']['pickupPoints']))throw new InvalidArgumentException('Điểm đón không được để trống hoặc trùng nhau.');
  $out['music']['volume']=max(0,min(1,(float)$out['music']['volume']));
  $out['theme']['textScale']=max(1,min(1.4,(float)$out['theme']['textScale']));
  $out['theme']['nameScale']=max(1,min(1.6,(float)$out['theme']['nameScale']));

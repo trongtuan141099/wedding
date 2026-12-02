@@ -1,5 +1,12 @@
 # Triển khai trên cPanel
 
+## Điểm đón xe được thiết lập trước
+
+Sau khi pull mã mới, vào quản trị → Xác nhận tham dự (RSVP) → Điểm đón xe đưa đón,
+bấm Thêm điểm đón, nhập tên/địa chỉ từng điểm và Lưu thay đổi. Khách cần xe chỉ chọn một điểm.
+Không cần chạy sync-template.php hoặc ghi đè data; nội dung thiệp và các phản hồi cũ được giữ nguyên.
+Chưa thiết lập điểm đón thì phần yêu cầu xe tạm không chọn được; khách vẫn xác nhận tham dự bình thường.
+
 ## Cập nhật ngôn ngữ Việt/Nhật
 
 Sau khi pull, phải có cả language.php và i18n.js cùng các tệp PHP/CSS/JS mới. Không cần chạy sync-template.php

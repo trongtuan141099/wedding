@@ -84,6 +84,7 @@ try {
     if(count($s['responses'])>=10000)throw new InvalidArgumentException('Danh sách đã đầy. Vui lòng liên hệ gia đình.');
     $transport=$in['attending']&&($in['transport']??false)===true;
     $address=$transport?clean_text($in['pickupAddress']??'',1000):'';$phone=$transport?clean_text($in['phone']??'',40):'';
+    if($transport&&!in_array($address,$s['config']['rsvp']['pickupPoints'],true))throw new InvalidArgumentException('Vui lòng chọn một điểm đón trong danh sách do chủ thiệp thiết lập.');
     $pickup=$transport?filter_var($in['pickupCount']??null,FILTER_VALIDATE_INT):0;
     if($transport&&($address===''||!preg_match('/^[+0-9() .-]{8,25}$/D',$phone)))throw new InvalidArgumentException('Điền địa chỉ đón và số điện thoại liên lạc hợp lệ.');
     if($transport&&($pickup===false||$pickup<1||is_bool($in['pickupCount']??null)))throw new InvalidArgumentException('Số người đón phải là số nguyên lớn hơn hoặc bằng 1.');
